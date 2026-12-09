@@ -1,0 +1,21 @@
+# Dependencies
+/node_modules
+
+# Next.js build output
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# Local environment
+.env*
+.vercel
+
+# Logs and OS files
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Static prototype of the home: a local design reference, never committed
+/prototype/
