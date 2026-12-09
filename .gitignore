@@ -19,3 +19,6 @@ Thumbs.db
 
 # Static prototype of the home: a local design reference, never committed
 /prototype/
+
+# The CV PDF has a phone number: kept off git until Alan decides (2026-12-09)
+/content/alan-goncalves-cv.pdf

@@ -1,0 +1,26 @@
+.hero { padding: 40px var(--edge) 0; }
+
+.kicker { display: flex; justify-content: space-between; color: var(--ink-200); }
+.kicker b { color: var(--ink-100); font-weight: 700; }
+
+.grid { align-items: end; margin-top: 64px; }
+
+/* The stacked signature: ALAN with the star on the first row, GONÇALVES on the second. */
+.signature { font-size: clamp(88px, 17.4vw, 300px); display: contents; }
+.row { display: block; white-space: nowrap; }
+.row:first-child { grid-column: 1 / 9; grid-row: 1; }
+.row:last-child { grid-column: 1 / -1; }
+.row :global(.star) { width: .72em; height: .7em; margin-left: .06em; vertical-align: baseline; }
+
+/* The text beside ALAN starts on column 9, the same line as the third Work card. */
+.lead { grid-column: 9 / -1; grid-row: 1; font-size: 20px; line-height: 28px; padding-bottom: 2.2vw; }
+
+@media (max-width: 860px) {
+  .kicker { flex-direction: column; gap: 8px; }
+  .skills { display: block; }
+  .dot { display: none; }
+  .grid { margin-top: 40px; }
+  .signature { font-size: calc((100vw - 40px) / 4.55); }
+  .row:first-child, .row:last-child { grid-column: 1 / -1; grid-row: auto; }
+  .lead { grid-row: auto; padding: 28px 0 0; }
+}

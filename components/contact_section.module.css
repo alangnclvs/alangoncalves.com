@@ -1,0 +1,21 @@
+/* A heading on the left half; on the right half, one row per way to reach Alan, separated by the torn rule. */
+.section { padding: var(--block) var(--edge); align-items: start; }
+.head { grid-column: 1 / 7; }
+.title { font-size: 96px; margin-top: 14px; }
+
+.rows { grid-column: 7 / -1; }
+.row { display: grid; grid-template-columns: 110px 1fr auto; gap: 16px; align-items: baseline; padding: 20px 0; }
+.row:nth-child(odd) { --tp: 20%; }
+.row:nth-child(even) { --tp: 75%; }
+.label, .action { color: var(--ink-200); }
+.value { font-size: 20px; line-height: 28px; }
+.value:hover { text-decoration: underline; text-underline-offset: 4px; }
+.action:hover { color: var(--ink-100); }
+
+@media (max-width: 860px) {
+  .section { row-gap: 32px; }
+  .title { font-size: 64px; }
+  .row { grid-template-columns: 1fr auto; gap: 4px 16px; }
+  .value { grid-column: 1 / -1; grid-row: 2; }
+  .action { grid-column: 2; grid-row: 1; }
+}

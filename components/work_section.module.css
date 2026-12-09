@@ -1,0 +1,29 @@
+.section { padding: var(--block) var(--edge); --tp: 45%; }
+
+/* Three equal cards of four columns; the third starts on column 9, the same line as the hero text. */
+.cards { row-gap: var(--gutter); }
+.card {
+  grid-column: span 4; min-height: 380px; padding: 24px;
+  display: flex; flex-direction: column;
+  background: var(--bg-100); border: 1px solid var(--line-100);
+}
+a.card:hover { border-color: var(--ink-200); }
+.label { color: var(--ink-200); }
+.title { font-size: 46px; margin: 18px 0 16px; }
+.summary { max-width: 40ch; }
+.tags { margin-top: auto; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; color: var(--ink-200); }
+
+/* Coming soon: the title blacked out with the redaction mark from the design system. */
+.bars { margin: 22px 0 16px; display: grid; gap: 10px; }
+.bars i {
+  display: block; height: 36px; background: var(--ink-100);
+  -webkit-mask: url("/assets/marks/redaction-bar-cream.png") center / 100% 100% no-repeat;
+          mask: url("/assets/marks/redaction-bar-cream.png") center / 100% 100% no-repeat;
+}
+.bars i:nth-child(1) { width: 78%; }
+.bars i:nth-child(2) { width: 52%; }
+
+@media (max-width: 860px) {
+  .card { min-height: 0; }
+  .soon { min-height: 200px; }
+}
