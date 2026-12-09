@@ -1,0 +1,46 @@
+.header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px var(--edge);
+  --tp: 15%;
+}
+
+/* Two torn lines under the header: the header's own (torn-bottom), and a second one close below it. */
+.header::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -22px; height: 20px; pointer-events: none;
+  background: var(--ink-200); opacity: .5;
+  -webkit-mask: url("/assets/marks/rule-torn-cream.png") 62% 50% / 200% 100% no-repeat;
+          mask: url("/assets/marks/rule-torn-cream.png") 62% 50% / 200% 100% no-repeat;
+}
+
+.brand { display: flex; align-items: center; }
+.brand :global(.star) { width: 29px; height: 28px; }
+
+.nav { display: flex; gap: 46px; align-items: center; }
+.link { color: var(--ink-200); position: relative; padding: 4px 0 9px; }
+
+/* Menu underline: the rough redaction bar, close under the word, drawn left to right. */
+.link::after {
+  content: ""; position: absolute; left: -5%; right: -5%; bottom: 4px; height: 5px; background: currentColor;
+  -webkit-mask: url("/assets/marks/redaction-bar-cream.png") center / 100% 100% no-repeat;
+          mask: url("/assets/marks/redaction-bar-cream.png") center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0); transition: clip-path .28s cubic-bezier(.2, .7, .2, 1);
+}
+.link:hover, .active { color: var(--ink-100); }
+.link:hover::after, .active::after { clip-path: inset(0 0 0 0); }
+
+/* While another item is hovered, the current one lets go of its mark: only one item is marked at a time. */
+.nav:has(.link:hover) .active:not(:hover) { color: var(--ink-200); }
+.nav:has(.link:hover) .active:not(:hover)::after { clip-path: inset(0 100% 0 0); }
+
+.toggle { width: 34px; height: 34px; display: inline-grid; place-items: center; color: var(--ink-200); }
+.toggle:hover { color: var(--ink-100); }
+.toggle svg { width: 18px; height: 18px; display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .link::after { transition: none; }
+}
+
+@media (max-width: 860px) {
+  .header::before { bottom: -20px; }
+  .nav { gap: 22px; }
+}
