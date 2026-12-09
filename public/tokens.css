@@ -1,0 +1,81 @@
+/* Alan Gonçalves design system — generated from tokens.json (2026-12-09). Dark is the default theme. */
+
+@font-face { font-family: "Archivo Display"; src: url("./fonts/ArchivoDisplay-Black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("./fonts/Archivo-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("./fonts/JetBrainsMono-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Anton"; src: url("./fonts/Anton-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root, [data-theme="dark"] {
+  --bg-000: #0a0a09;
+  --bg-100: #0d0d0d;
+  --line-100: #353330;
+  --ink-100: #f2f0eb;
+  --ink-200: #a5a29b;
+  --red-050: #ff4e38;
+  --red-100: #d93a24;
+  --blue-100: #1d438c;
+  --signal-ok: #8fbf8a;
+  --signal-warn: #e6b85c;
+  --signal-error: #e8826f;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-0: 0;
+  --radius-full: 50%;
+  --stroke-hairline: 1px;
+  --stroke-accent: 2px;
+  --font-display: "Archivo Display", "Archivo", "Arial Narrow", sans-serif;
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-poster: "Anton", "Archivo Display", sans-serif;
+  --bg-image: url("./assets/texture/background.jpg");
+  --bg-tile: url("./assets/texture/background-tile.webp");
+}
+
+[data-theme="light"] {
+  --bg-000: #e9e7e2;
+  --bg-100: #f3f2ee;
+  --line-100: #cdcac3;
+  --ink-100: #0d0d0d;
+  --ink-200: #5d5b56;
+  --red-050: #b3261a;
+  --red-100: #d93a24;
+  --blue-100: #1d438c;
+  --signal-ok: #356b33;
+  --signal-warn: #7a5810;
+  --signal-error: #b0402c;
+  --bg-image: url("./assets/texture/background-light.jpg");
+  --bg-tile: url("./assets/texture/background-light-tile.webp");
+}
+
+/* Light is opt-in only (data-theme="light"); the site does not follow the OS setting, because the identity is dark first. */
+
+.display-xl { font-family: var(--font-display); font-size: 120px; line-height: 0.86; font-weight: 900; text-transform: uppercase; }
+.display-l { font-family: var(--font-display); font-size: 72px; line-height: 0.86; font-weight: 900; text-transform: uppercase; }
+.display-m { font-family: var(--font-display); font-size: 40px; line-height: 0.9; font-weight: 900; text-transform: uppercase; }
+.display-s { font-family: var(--font-display); font-size: 22px; line-height: 1; font-weight: 900; text-transform: uppercase; }
+.lead { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+.body-strong { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 600; }
+.small { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.label { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.label-s { font-family: var(--font-mono); font-size: 10px; line-height: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.poster-xl { font-family: var(--font-poster); font-size: 140px; line-height: 0.92; font-weight: 400; text-transform: uppercase; }
+
+/* The star takes the text color: use it as a mask so it flips with the theme. */
+.star { display: inline-block; width: .74em; height: .74em; background: currentColor; -webkit-mask: url("./assets/mark/star-ink.png") center / contain no-repeat; mask: url("./assets/mark/star-ink.png") center / contain no-repeat; }
+/* The toner texture is the ground of the whole page and scrolls with it (never fixed); the mirrored tile repeats with no seam. */
+.page { background: var(--bg-000) var(--bg-tile) top center / 100% auto repeat-y; color: var(--ink-100); }
+/* Torn rule: replaces straight separator lines. --gx insets it, --tp picks the stretch of the tear, .flip mirrors it. */
+.torn-top, .torn-bottom { position: relative; }
+.torn-top::before, .torn-bottom::after { content: ""; position: absolute; left: var(--gx, 0); right: var(--gx, 0); height: 20px; pointer-events: none; background: var(--ink-200); opacity: .7; -webkit-mask: url("./assets/marks/rule-torn-cream.png") var(--tp, 0%) 50% / 200% 100% no-repeat; mask: url("./assets/marks/rule-torn-cream.png") var(--tp, 0%) 50% / 200% 100% no-repeat; }
+.torn-top::before { top: -10px; }
+.torn-bottom::after { bottom: -10px; }
+.flip::before, .flip::after { transform: scaleX(-1); }
+/* Covers and posters: the texture once, covering the block. */
+.cover { background: var(--bg-000) var(--bg-image) center / cover; }

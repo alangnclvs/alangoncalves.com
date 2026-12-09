@@ -30,6 +30,10 @@ Copy what the site uses from `../design-system/` into `public/`, keeping its lay
 
 Next.js (decided 2026-12-09, after first choosing Astro): Alan wants the React experience and a base for interactive pieces later (an AI demo with streaming). Work case studies in MDX, plain CSS on `tokens.css`, deployed on Vercel.
 
+The project runs Next.js 16.5, newer than what Claude was trained on: `AGENTS.md` (written by `next dev`) says to read the matching guide in `node_modules/next/dist/docs/` before writing code. Do that. The generated `next.config.ts` turns on `cacheComponents` and `partialPrefetching`.
+
+Branches: one branch per step (`feat/...`, `fix/...`, `docs/...`) merged into `develop`; `develop` into `main` with `--no-ff` only to release, because a push to `main` deploys the live site (the Vercel project behind alangoncalves.com reads this repo since 2026-12-09, production branch `main`). Ask Alan before any push.
+
 Alan is learning React and Next.js through this site: explain every step as it is done (what the file or command is, why it is there, how it fits), in plain terms, before moving on.
 
 ## Open decisions (bring visual options)
@@ -42,7 +46,7 @@ Alan is learning React and Next.js through this site: explain every step as it i
 
 ## Deployment
 
-The GitHub repo `alangnclvs/alangoncalves.com` started empty; Alan pushes from his machine. The current live site comes from another repository on Vercel. When the new site is ready, connect this repo to a Vercel project and move the domain. Ask Alan before touching domain settings, and walk him through it if he prefers to click it himself.
+On 2026-12-09 Alan switched the existing Vercel project behind alangoncalves.com from the old placeholder repository to this one (framework preset Next.js, production branch `main`); the domain did not move. Until the first push to `main`, the live site is still the last deployment of the old repository. Pushes to `develop` or a step branch only create preview links. Ask Alan before any push and before touching domain or Vercel settings, and walk him through it if he prefers to click it himself. If a release goes wrong, roll back in Vercel: Deployments, the previous production deployment, Promote to Production (or Instant Rollback).
 
 ## Prototype
 

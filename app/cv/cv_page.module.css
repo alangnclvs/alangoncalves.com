@@ -1,0 +1,50 @@
+/* The CV page follows the home: a big title with the text on column 9, then blocks with the heading on the left half
+   and the content on the right half (column 7), separated by the torn rule, like Contact. */
+
+.head { padding: 40px var(--edge) var(--block); align-items: end; }
+.kicker { grid-column: 1 / -1; display: flex; justify-content: space-between; color: var(--ink-200); margin-bottom: 64px; }
+.kicker b { color: var(--ink-100); font-weight: 700; }
+.title { grid-column: 1 / 9; font-size: clamp(88px, 17.4vw, 300px); }
+.side { grid-column: 9 / -1; padding-bottom: 2.2vw; }
+.side p { font-size: 20px; line-height: 28px; }
+.download {
+  display: inline-flex; gap: 10px; align-items: center; margin-top: 24px; padding: 12px 16px;
+  border: 1px solid var(--ink-200); color: var(--ink-100);
+}
+.download:hover { border-color: var(--ink-100); }
+
+.block { padding: 56px var(--edge); align-items: start; }
+.block:nth-of-type(odd) { --tp: 30%; }
+.block:nth-of-type(even) { --tp: 80%; }
+.blockTitle { grid-column: 1 / 7; font-size: 44px; }
+.body { grid-column: 7 / -1; }
+
+.paragraph + .paragraph { margin-top: 14px; }
+.profile .paragraph:first-child { font-size: 20px; line-height: 28px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; color: var(--ink-200); }
+
+.entry + .entry { margin-top: 32px; }
+.entryTitle { display: block; font-size: 30px; line-height: 1; }
+.meta { display: block; margin-top: 8px; color: var(--ink-200); }
+.intro { margin-top: 16px; }
+.highlights { margin-top: 16px; display: grid; gap: 12px; }
+.highlights li { position: relative; padding-left: 22px; }
+.highlights li::before { content: "/"; position: absolute; left: 0; font-family: var(--font-mono); font-weight: 700; color: var(--ink-200); }
+
+/* No lines between certifications: the design system never uses straight rules, and nine torn ones would be noise. */
+.certs { display: grid; gap: 12px; }
+.certs li { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.certs .code { color: var(--ink-200); white-space: nowrap; }
+
+.languages { display: flex; gap: 40px; }
+.languages b { font-weight: 600; }
+
+@media (max-width: 860px) {
+  .kicker { flex-direction: column; gap: 8px; margin-bottom: 40px; }
+  .title { font-size: calc((100vw - 40px) / 2.2); }
+  .side { padding: 24px 0 0; }
+  .block { padding: 40px var(--edge); row-gap: 24px; }
+  .blockTitle { font-size: 36px; }
+  .entryTitle { font-size: 24px; }
+}

@@ -1,0 +1,8 @@
+.heading { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 32px; }
+.title { font-size: 64px; }
+.aside { color: var(--ink-200); }
+
+@media (max-width: 860px) {
+  .heading { flex-wrap: wrap; gap: 8px 24px; }
+  .title { font-size: 44px; }
+}
