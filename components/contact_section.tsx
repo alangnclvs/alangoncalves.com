@@ -35,6 +35,7 @@ export function ContactSection() {
                 className={styles.value}
                 href={link.href}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                {...(link.action.kind === "download" ? { download: true } : {})}
               >
                 {link.value}
               </a>
