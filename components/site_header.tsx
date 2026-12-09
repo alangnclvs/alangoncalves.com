@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { BrandLink } from "./brand_link";
 import { NavLinks } from "./nav_links";
 import { ThemeToggle } from "./theme_toggle";
 import styles from "./site_header.module.css";
@@ -7,9 +7,7 @@ import styles from "./site_header.module.css";
 export function SiteHeader() {
   return (
     <header className={`${styles.header} torn-bottom rule-full`}>
-      <Link className={`${styles.brand} d`} href="/" aria-label="Alan Gonçalves, home">
-        <span className="star" />
-      </Link>
+      <BrandLink className={`${styles.brand} d`} nameClassName={styles.name} />
       <nav className={`${styles.nav} m`} aria-label="Main">
         <NavLinks />
         <ThemeToggle className={styles.toggle} />

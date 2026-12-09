@@ -15,5 +15,5 @@ export const contactLinks: ContactLink[] = [
   { label: "Email", value: EMAIL, href: `mailto:${EMAIL}`, action: { kind: "copy", text: EMAIL } },
   { label: "LinkedIn", value: "linkedin.com/in/alangnclvs", href: "https://www.linkedin.com/in/alangnclvs", action: { kind: "external" } },
   { label: "GitHub", value: "github.com/alangnclvs", href: "https://github.com/alangnclvs", action: { kind: "external" } },
-  { label: "CV", value: "alan-goncalves-cv.pdf", href: "/cv", action: { kind: "download" } },
+  { label: "CV", value: "alan-goncalves-cv.pdf", href: "/alan-goncalves-cv.pdf", action: { kind: "download" } },
 ];

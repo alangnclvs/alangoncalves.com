@@ -12,7 +12,8 @@
           mask: url("/assets/marks/rule-torn-cream.png") 62% 50% / 200% 100% no-repeat;
 }
 
-.brand { display: flex; align-items: center; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.name { font-size: 22px; line-height: 1; }
 .brand :global(.star) { width: 29px; height: 28px; }
 
 .nav { display: flex; gap: 46px; align-items: center; }
@@ -43,4 +44,5 @@
 @media (max-width: 860px) {
   .header::before { bottom: -20px; }
   .nav { gap: 22px; }
+  .name { display: none; }
 }
